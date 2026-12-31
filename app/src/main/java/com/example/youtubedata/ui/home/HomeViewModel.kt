@@ -9,43 +9,71 @@ import com.example.youtubedata.data.repository.YouTubeRepository
 import com.example.youtubedata.data.repository.YouTubeRepositoryImpl
 import kotlinx.coroutines.launch
 
+sealed class VideoFeedState {
+    data object Idle : VideoFeedState()
+    data object Loading : VideoFeedState()
+    data class Success(val items: List<VideoSummary>, val summary: String) : VideoFeedState()
+    data object Empty : VideoFeedState()
+    data class Error(val message: String, val isMissingKey: Boolean = false) : VideoFeedState()
+}
+
 class HomeViewModel(
     private val repository: YouTubeRepository = YouTubeRepositoryImpl()
 ) : ViewModel() {
 
-    private val _videos = MutableLiveData<List<VideoSummary>>(emptyList())
-    val videos: LiveData<List<VideoSummary>> = _videos
-
-    private val _statusMessage = MutableLiveData(
+    private val _state = MutableLiveData<VideoFeedState>(
         if (repository.isApiKeyConfigured()) {
-            "Search YouTube videos above."
+            VideoFeedState.Idle
         } else {
-            "YOUTUBE_API_KEY not configured. Add it to local.properties to search YouTube."
+            VideoFeedState.Error(
+                message = "Add YOUTUBE_API_KEY to local.properties and rebuild to search YouTube.",
+                isMissingKey = true
+            )
         }
     )
-    val statusMessage: LiveData<String> = _statusMessage
+    val state: LiveData<VideoFeedState> = _state
 
-    private val _isLoading = MutableLiveData(false)
-    val isLoading: LiveData<Boolean> = _isLoading
+    var lastQuery: String = ""
+        private set
 
     fun search(query: String) {
+        val trimmed = query.trim()
+        lastQuery = trimmed
+        if (trimmed.isEmpty()) {
+            _state.value = VideoFeedState.Error("Enter a keyword to search YouTube.")
+            return
+        }
         viewModelScope.launch {
-            _isLoading.value = true
-            _statusMessage.value = "Searching..."
-            repository.searchVideos(query)
+            _state.value = VideoFeedState.Loading
+            repository.searchVideos(trimmed)
                 .onSuccess { results ->
-                    _videos.value = results
-                    _statusMessage.value = if (results.isEmpty()) {
-                        "No videos found."
+                    _state.value = if (results.isEmpty()) {
+                        VideoFeedState.Empty
                     } else {
-                        "${results.size} result(s)"
+                        val label = if (results.size == 1) "1 result" else "${results.size} results"
+                        VideoFeedState.Success(results, "$label for \"$trimmed\"")
                     }
                 }
                 .onFailure { error ->
-                    _videos.value = emptyList()
-                    _statusMessage.value = error.message ?: "Unable to search videos."
+                    val message = error.message ?: "Unable to search videos."
+                    _state.value = VideoFeedState.Error(
+                        message = message,
+                        isMissingKey = !repository.isApiKeyConfigured()
+                    )
                 }
-            _isLoading.value = false
+        }
+    }
+
+    fun retry() {
+        if (lastQuery.isNotBlank()) {
+            search(lastQuery)
+        } else if (!repository.isApiKeyConfigured()) {
+            _state.value = VideoFeedState.Error(
+                message = "Add YOUTUBE_API_KEY to local.properties and rebuild to search YouTube.",
+                isMissingKey = true
+            )
+        } else {
+            _state.value = VideoFeedState.Idle
         }
     }
 }

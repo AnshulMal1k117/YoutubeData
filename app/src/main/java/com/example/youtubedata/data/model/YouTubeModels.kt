@@ -59,4 +59,15 @@ data class VideoSummary(
     val thumbnailUrl: String,
     val publishedDate: String,
     val viewCount: Long? = null
-)
+) {
+    fun watchUrl(): String = "https://www.youtube.com/watch?v=$id"
+}
+
+fun decodeHtmlEntities(raw: String): String =
+    raw.replace("&amp;", "&")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&#39;", "'")
+        .replace("&#x27;", "'")
+        .replace("&apos;", "'")

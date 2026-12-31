@@ -1,10 +1,53 @@
 <resources>
-    <string name="app_name">Youtube Data</string>
+    <string name="app_name">YouTube Explorer</string>
     <string name="title_home">Search</string>
-    <string name="title_dashboard">Popular</string>
-    <string name="title_notifications">Status</string>
-    <string name="search_hint">Search YouTube videos</string>
+    <string name="title_dashboard">Trending</string>
+    <string name="title_notifications">API &amp; Info</string>
+    <string name="search_hint">Search videos, channels, or topics</string>
     <string name="action_search">Search</string>
-    <string name="action_refresh_popular">Load Popular</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_copy_snippet">Copy snippet</string>
+    <string name="action_open_console">Open Google Cloud Console</string>
     <string name="video_thumbnail_desc">Video thumbnail</string>
+    <string name="open_video_hint">Open on YouTube</string>
+    <string name="no_app_to_open">No app found to open this link.</string>
+    <string name="snippet_copied">Config line copied to clipboard</string>
+
+    <string name="topic_kotlin">Kotlin</string>
+    <string name="topic_compose">Jetpack Compose</string>
+    <string name="topic_system_design">System Design</string>
+    <string name="topic_music">Live Music</string>
+    <string name="topic_space">Space Tech</string>
+
+    <string name="region_us">United States</string>
+    <string name="region_in">India</string>
+    <string name="region_gb">United Kingdom</string>
+    <string name="region_jp">Japan</string>
+    <string name="region_de">Germany</string>
+
+    <string name="search_idle_title">Discover videos</string>
+    <string name="search_idle_body">Type a query above or pick a quick topic to search YouTube Data API v3.</string>
+    <string name="search_empty_title">No videos found</string>
+    <string name="search_empty_body">Try another keyword or a broader search term.</string>
+    <string name="error_title">Unable to load videos</string>
+    <string name="key_missing_title">API key required</string>
+    <string name="key_missing_body">Add YOUTUBE_API_KEY to local.properties and rebuild to fetch live results. Check the API &amp; Info tab for setup steps.</string>
+    <string name="trending_idle_title">Trending videos</string>
+    <string name="trending_idle_body">Tap Refresh to load the most popular videos for the selected region.</string>
+    <string name="trending_empty_title">No trending videos returned</string>
+    <string name="trending_empty_body">Try switching region or refreshing again.</string>
+
+    <string name="api_status_configured_title">API key configured</string>
+    <string name="api_status_configured_body">BuildConfig.YOUTUBE_API_KEY is present for this build. Keys stay outside version control via local.properties.</string>
+    <string name="api_status_missing_title">API key not configured</string>
+    <string name="api_status_missing_body">No YOUTUBE_API_KEY was found at build time. Add the line below to local.properties (never commit it) and rebuild the app.</string>
+    <string name="api_snippet">YOUTUBE_API_KEY=your_api_key_here</string>
+    <string name="about_title">About YouTube Explorer</string>
+    <string name="about_endpoints_label">Endpoints used</string>
+    <string name="about_endpoints_body">search.list (video search) and videos.list with chart=mostPopular (regional trending).</string>
+    <string name="about_playback_label">Safe playback</string>
+    <string name="about_playback_body">Tapping any video card opens the official watch URL in the YouTube app or your default browser.</string>
+    <string name="about_security_label">Security note</string>
+    <string name="about_security_body">No API keys are hardcoded in source code. Supply your own key via local.properties or an environment variable.</string>
 </resources>

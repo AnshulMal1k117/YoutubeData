@@ -4,6 +4,7 @@ import com.example.youtubedata.BuildConfig
 import com.example.youtubedata.data.model.SearchItem
 import com.example.youtubedata.data.model.VideoItem
 import com.example.youtubedata.data.model.VideoSummary
+import com.example.youtubedata.data.model.decodeHtmlEntities
 import com.example.youtubedata.data.remote.YouTubeApiClient
 import com.example.youtubedata.data.remote.YouTubeApiService
 
@@ -61,10 +62,11 @@ class YouTubeRepositoryImpl(
         val videoId = id?.videoId?.takeIf { it.isNotBlank() } ?: return null
         val itemSnippet = snippet ?: return null
         val title = itemSnippet.title?.takeIf { it.isNotBlank() } ?: return null
+        val channel = itemSnippet.channelTitle.orEmpty().ifBlank { "Unknown channel" }
         return VideoSummary(
             id = videoId,
-            title = title,
-            channelTitle = itemSnippet.channelTitle.orEmpty().ifBlank { "Unknown channel" },
+            title = decodeHtmlEntities(title),
+            channelTitle = decodeHtmlEntities(channel),
             thumbnailUrl = itemSnippet.thumbnails?.bestUrl().orEmpty(),
             publishedDate = itemSnippet.publishedAt.orEmpty().take(10)
         )
@@ -74,10 +76,11 @@ class YouTubeRepositoryImpl(
         val videoId = id?.takeIf { it.isNotBlank() } ?: return null
         val itemSnippet = snippet ?: return null
         val title = itemSnippet.title?.takeIf { it.isNotBlank() } ?: return null
+        val channel = itemSnippet.channelTitle.orEmpty().ifBlank { "Unknown channel" }
         return VideoSummary(
             id = videoId,
-            title = title,
-            channelTitle = itemSnippet.channelTitle.orEmpty().ifBlank { "Unknown channel" },
+            title = decodeHtmlEntities(title),
+            channelTitle = decodeHtmlEntities(channel),
             thumbnailUrl = itemSnippet.thumbnails?.bestUrl().orEmpty(),
             publishedDate = itemSnippet.publishedAt.orEmpty().take(10),
             viewCount = statistics?.viewCount?.toLongOrNull()

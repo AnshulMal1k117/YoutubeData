@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="yt_surface_card">#1A1A1F</color>
+    <color name="yt_surface_input">#222229</color>
+    <color name="yt_surface_nav">#16161B</color>
+    <color name="yt_status_ok_container">#163826</color>
+    <color name="yt_status_ok_on_container">#9BE7B5</color>
+    <color name="yt_status_warn_container">#3D2B10</color>
+    <color name="yt_status_warn_on_container">#FFD180</color>
+</resources>

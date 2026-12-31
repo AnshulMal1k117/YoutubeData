@@ -8,9 +8,12 @@ import com.example.youtubedata.data.model.Thumbnails
 import com.example.youtubedata.data.model.VideoItem
 import com.example.youtubedata.data.model.VideoSnippet
 import com.example.youtubedata.data.model.VideoStatistics
+import com.example.youtubedata.data.model.VideoSummary
 import com.example.youtubedata.data.model.VideosResponse
+import com.example.youtubedata.data.model.decodeHtmlEntities
 import com.example.youtubedata.data.remote.YouTubeApiService
 import com.example.youtubedata.data.repository.YouTubeRepositoryImpl
+import com.example.youtubedata.ui.VideoAdapter
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -158,5 +161,20 @@ class YouTubeRepositoryTest {
         val err = failingRepo.getPopularVideos()
         assertTrue(err.isFailure)
         assertEquals("Network error", err.exceptionOrNull()?.message)
+    }
+
+    @Test
+    fun decodeHtmlEntities_andWatchUrl_andCompactCount_behaveProperly() {
+        assertEquals(
+            "Tom & Jerry's \"Best\" <Clips>",
+            decodeHtmlEntities("Tom &amp; Jerry&#39;s &quot;Best&quot; &lt;Clips&gt;")
+        )
+        val summary = VideoSummary("abc_123", "Test", "Channel", "", "2025-01-01", 1250L)
+        assertEquals("https://www.youtube.com/watch?v=abc_123", summary.watchUrl())
+        assertEquals("0", VideoAdapter.formatCompactCount(-10L))
+        assertEquals("950", VideoAdapter.formatCompactCount(950L))
+        assertEquals("1.2K", VideoAdapter.formatCompactCount(1_240L))
+        assertEquals("2M", VideoAdapter.formatCompactCount(2_000_000L))
+        assertEquals("3.4B", VideoAdapter.formatCompactCount(3_420_000_000L))
     }
 }
