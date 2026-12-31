@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Youtube Data</string>
+    <string name="title_home">Search</string>
+    <string name="title_dashboard">Popular</string>
+    <string name="title_notifications">Status</string>
+    <string name="search_hint">Search YouTube videos</string>
+    <string name="action_search">Search</string>
+    <string name="action_refresh_popular">Load Popular</string>
+    <string name="video_thumbnail_desc">Video thumbnail</string>
+</resources>
